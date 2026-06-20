@@ -1,0 +1,23 @@
+Please implement the following fixes and UI improvements:
+Privacy and worker profiles
+* Never display the customer’s phone number inside a service request or anywhere in the worker-facing experience.
+* Allow workers to tap and open any images attached to a request in a full-screen viewer, with zoom support.
+* When a customer receives an offer, make the worker’s name and profile photo clickable so the customer can open the worker’s full profile. This should also work from the Offers page.
+* Fix the issue preventing customers from seeing workers’ profile pictures.
+Messaging
+* Fix the messaging issue where customer messages are not being delivered to workers.
+* Redesign all chat input boxes to closely match the attached WhatsApp reference, including the rounded message field, attachment button, camera button, emoji button, and microphone/send button.
+* When the keyboard opens, automatically move the message field and the latest messages above the keyboard so the user can clearly see what they are typing. The behavior should feel exactly like WhatsApp on mobile.
+* Preserve the user’s typed message if the keyboard is closed or the user temporarily leaves the chat.
+Human support handoff
+* Once a human support agent replies in a conversation, pause all AI-generated replies for that conversation.
+* The AI must remain paused while the user and the human agent continue chatting.
+* Only resume the AI when the support agent manually ends the human-support session or transfers the conversation back to the AI.
+Customer map
+Redesign the customer map so it is immediately clear that the markers represent nearby available workers.
+Suggested direction:
+* Replace the current generic service icons with clear worker markers using either the worker’s profile photo or a simple person icon.
+* Add a small trade badge to each marker, such as plumbing, electrical, or maintenance.
+* Keep a clear label at the top such as “Available workers near you”.
+* Use marker clustering when several workers are located close together to prevent the map from feeling crowded.
+* Make the customer’s current location visually different from worker markers.

@@ -1,0 +1,14 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "38qxP27P_UngsKTMFNOT_"
+uri = "file://artifacts/mobile/assets/images/icon.png"
+type = "image"
+title = "mastro app icon"
+
+[[generated]]
+id = "-yjsmEP3bYlUrvTorrYLy"
+uri = "file://artifacts/mobile/assets/images/hero-worker.png"
+type = "image"
+title = "worker hero illustration"

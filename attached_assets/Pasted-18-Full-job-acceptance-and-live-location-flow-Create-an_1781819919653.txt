@@ -1,0 +1,94 @@
+18. Full job-acceptance and live-location flow
+Create an in-app process that keeps the customer and worker connected from the offer stage until the job is completed.
+Stage 1: Customer creates a request
+The customer provides:
+* Service type.
+* Description.
+* Photos.
+* General area.
+* Preferred timing.
+* Any other required information.
+Do not initially expose the customer’s exact address or phone number.
+Stage 2: Worker reviews the request
+The worker can:
+* Read the request.
+* Enlarge attached photos.
+* View the general area.
+* View the number of submitted offers.
+* Send an offer with price, message, estimated arrival time, and relevant details.
+Stage 3: Customer reviews offers
+The customer can:
+* Review the worker’s offer.
+* Open the worker’s profile.
+* View ratings, reviews, experience, and portfolio.
+* Start or continue an in-app conversation.
+* Reject or shortlist offers.
+Stage 4: Customer selects the worker
+Add a clear action such as:
+* “Hire this worker”
+* “Accept worker and share location”
+* “اختيار العامل ومشاركة الموقع”
+Before confirmation, explain:
+* The exact location will be shared with the selected worker.
+* Other workers will not receive it.
+* The customer can stop location sharing.
+* Location sharing is used only to reach the service destination.
+Require explicit customer confirmation.
+Stage 5: Live location and navigation
+After the customer confirms:
+* Share the customer’s exact destination with only the selected worker.
+* Allow the worker to open an in-app navigation screen.
+* Display the route, distance, and estimated arrival time.
+* Track the worker’s live location only after the worker starts the trip and grants permission.
+* Show the worker approaching on the customer’s map.
+* Provide trip states such as:
+    * Worker selected
+    * Details confirmed
+    * On the way
+    * Arrived
+    * Work started
+    * Work completed
+    * Cancelled
+Navigation should provide a Google Maps-like experience inside the app where technically possible. External Google Maps or Apple Maps can be offered as a backup option.
+Stage 6: Privacy and safety controls
+* Share exact location only after explicit customer approval.
+* Share it only with the selected worker.
+* Stop live sharing automatically when the job is completed, cancelled, or expired.
+* Allow the customer to stop sharing manually.
+* Do not permanently store continuous location history unless genuinely required.
+* Clearly indicate whenever live location is active.
+* Ask both users for the necessary location permissions.
+* Handle denied permissions gracefully.
+* Include a report or emergency-support option.
+* Log important status changes for dispute resolution.
+* Never expose the customer’s phone number as part of this process.
+Stage 7: Completion
+After work is completed:
+* Worker marks the job as completed.
+* Customer confirms completion.
+* Customer can leave a rating and review.
+* Close live-location sharing.
+* Keep the completed job in both users’ histories.
+* Notify both users of the final status.
+
+19. Make image crop / confirm screen very clear
+When a worker or customer attaches an image, uploads request photos, adds portfolio images, or changes their profile picture, the current crop/confirm screen is confusing. The button that says “CROP” at the top is not clear enough, especially because some workers may not be very familiar with mobile apps.
+Please redesign this image confirmation screen to be very simple and obvious.
+Requirements:
+* Replace the confusing “CROP” text button with a clear primary button.
+* Use simple labels depending on the action:
+    * “Use this photo” / “استخدم هذه الصورة”
+    * “Save profile picture” / “حفظ صورة الملف الشخصي”
+    * “Attach image” / “إرفاق الصورة”
+    * “Confirm image” / “تأكيد الصورة”
+* Add a large green confirmation button at the bottom of the screen, not only a small text button at the top.
+* Keep a clear Cancel / Back option.
+* If cropping is available, make the crop controls simple and optional.
+* After the user confirms, show a short loading state, then return them to the correct screen with the selected image already attached or saved.
+* Use the same clear image-confirmation experience everywhere in the app:
+    * Profile picture upload
+    * Request image attachment
+    * Chat image attachment
+    * Worker portfolio / previous-work images
+    * Admin image upload or moderation screens
+* Make the experience easy for non-technical users, with clear Arabic and English labels.

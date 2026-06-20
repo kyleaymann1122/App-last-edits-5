@@ -1,0 +1,7 @@
+- [Stale closure fix for support chats](support-chat-ref-pattern.md) — use supportChatsRef to avoid stale closure when addSupportMessage called right after getOrCreateSupportChat
+- [AppContext functional patterns](appcontext-patterns.md) — key patterns: Worker has idFrontUri/idBackUri, sendMessage takes optional imageUri, submitIdVerification needs frontUri+backUri args
+- [Job stage type values](job-stage-types.md) — jobStage union is 'hired'|'on_the_way'|'arrived'|'started'|'review'|'done'; NOT 'on_way' or 'working'
+- [useSwipeTabs hook usage](swipe-tabs-pattern.md) — call useSwipeTabs() with no args (reads user+pathname internally), spread panHandlers on root View
+- [AuditLogEntry actions](audit-log-types.md) — valid actions: suspend|suspend_permanent|restore|approve|reject|verify_id|remove_photo|remove_portfolio|note|create_launch|delete_launch|hide_image
+- [User blocking patterns](user-block-patterns.md) — User interface has blocked/blockReason/blockedAt/permanentBlock; suspendUser/restoreUser parallel suspendWorker; setSuspendTargetType before opening suspend modal
+- [Custom tab bar pattern](custom-tab-bar.md) — use tabBar prop on Tabs + filter hiddenRouteNames by role; read pendingTabIdx from SwipeTabContext to highlight in-progress tab during swipe

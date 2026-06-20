@@ -1,0 +1,32 @@
+Please fix the following remaining issues. Some of these were requested before, but they are still not working correctly.
+1. Bottom navigation swipe gestures
+The bottom navigation swipe is still not working as needed.
+I want the experience to feel exactly like WhatsApp tabs:
+* When the user swipes left or right on the screen, the app should move to the next/previous bottom-tab section.
+*  When the user swipes on the screen to left side, the app move to right-side button section at the bottom and vice versa.
+* While swiping, the user must visually see the next screen coming in from the side, not only switch after the swipe finishes.
+* The movement should feel smooth, natural, and satisfying.
+* The selected bottom icon must update correctly during/after the swipe.
+* Do not trigger tab swipes accidentally while the user scrolls vertically.
+* Do not interfere with map movement, image zooming, image swiping, or chat scrolling.
+
+2. Admin dashboard permissions and moderation
+The admin dashboard still does not have the full moderation access needed.
+Please allow authorized admins to fully review and moderate user accounts when needed.
+Admin must be able to:
+* Open and review all customer accounts.
+* Open and review all worker accounts.
+* View full chat history between customers and workers when needed for support, reports, or disputes.
+* View images sent inside chats.
+* Remove or hide chat images if they violate the app rules or Terms of Service.
+* View and remove profile pictures if they are inappropriate.
+* View and remove worker portfolio / previous-work images if they are inappropriate.
+* Temporarily suspend accounts.
+* Permanently suspend accounts.
+* Restore accounts when allowed.
+* Add an internal reason/note for every moderation action.
+Important:
+* These tools must only be available to authorized admin accounts.
+* Add an audit log showing which admin took the action, when, and why.
+* For removed images, use soft-delete or “hidden by admin” instead of permanently deleting immediately.
+* Users should no longer see removed images, but the admin should still have a record for moderation history.

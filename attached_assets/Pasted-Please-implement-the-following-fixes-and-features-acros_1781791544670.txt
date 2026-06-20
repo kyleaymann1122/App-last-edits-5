@@ -1,0 +1,328 @@
+Please implement the following fixes and features across the customer app, worker app, and admin dashboard. Preserve all currently working features, especially the improved keyboard behavior in the Messages section.
+1. Global language switching
+When the user changes the language, update the entire app immediately—not only the current page.
+Requirements:
+* Apply the selected language to every screen, tab, form, notification, validation message, pop-up, and system-generated message.
+* Support both Arabic and English.
+* Automatically switch the full layout direction:
+    * Arabic: RTL
+    * English: LTR
+* Save the selected language so it remains active after closing, restarting, or updating the app.
+* Do not leave any untranslated hard-coded text.
+2. Complete notification system
+Create a centralized notification system covering:
+* Customer and worker messages
+* Support messages and ticket updates
+* New offers
+* Accepted or rejected offers
+* Request updates
+* Job-status updates
+* Admin announcements
+* Account or payment updates
+* Any other important app activity
+Notification behavior:
+* Show an in-app pop-up while the app is open.
+* Show unread-number badges on the appropriate bottom navigation tab.
+* Also show the unread badge on the relevant subsection inside that tab.
+* Example: If Messages is inside Profile, show the unread count on both Profile and Messages.
+* Update badge numbers in real time.
+* Remove or reduce the badge when the relevant items are read.
+* Tapping a notification must open the exact related chat, offer, request, support ticket, or update.
+* Avoid sending duplicate notifications for the same event.
+3. Message delivery and read receipts
+Use WhatsApp-style message statuses:
+* One gray check: message successfully sent.
+* Two gray checks: message delivered to the recipient.
+* Two blue checks: recipient opened and read the message.
+Requirements:
+* Update these statuses in real time.
+* Store the actual delivered and read timestamps.
+* Do not show blue checks merely because the recipient opened the app; the related conversation must have been opened and viewed.
+4. Real voice-note recording
+The voice-note button must record and send real audio rather than using placeholder behavior.
+Include:
+* Microphone permission handling.
+* Press or hold to record.
+* Visible recording duration.
+* Cancel recording before sending.
+* Preview and playback before sending where appropriate.
+* Upload progress.
+* Retry option when upload fails.
+* Audio playback controls inside the chat.
+* Correct duration display.
+* Clear error messages when permission is denied or recording fails.
+* Support for Android and iOS.
+5. Global keyboard and form behavior
+The current keyboard experience inside the Messages section is working very well. Reuse the same implementation throughout the entire app wherever users enter text.
+Apply it to:
+* Support chat
+* Service-request description
+* Worker offer description
+* Worker profile description
+* Previous-work or portfolio description
+* Reviews and comments
+* Admin messages
+* Search fields
+* Registration and profile forms
+* Every other text input or multiline field
+Requirements:
+* When the keyboard opens, move the active field above it.
+* Keep the active field and entered text visible.
+* Scroll the screen automatically when necessary.
+* Preserve unsent text when the keyboard closes.
+* Preserve drafts when users temporarily leave and return to a screen.
+* Avoid covering buttons or input fields with the keyboard.
+* Maintain the same smooth experience on Android and iOS.
+6. Bottom safe-area problem
+The bottom area of the app is currently being cut off on some devices.
+Fix all bottom tabs, screens, buttons, and scrollable content using proper safe-area and keyboard insets.
+Test devices with:
+* Gesture-navigation bars
+* Traditional navigation buttons
+* Display notches
+* Different Android screen sizes
+* iPhones with home indicators
+No text, icon, tab, or button should be clipped or hidden behind the system navigation area.
+7. Bottom navigation swipe gestures
+Allow users to move between the bottom-navigation sections by swiping horizontally, similar to WhatsApp.
+Requirements:
+* Swiping should feel smooth and intentional.
+* Prevent accidental tab changes during vertical scrolling.
+* Preserve each tab’s scroll position and entered data.
+* Keep the selected bottom-tab icon synchronized with the visible screen.
+* Use the correct directional behavior for Arabic RTL and English LTR layouts.
+* Do not interfere with map gestures, image zooming, carousels, or horizontal content.
+8. Region search suggestions
+When a customer begins typing a region, city, district, or area, display relevant autocomplete suggestions based on the first entered letters.
+Requirements:
+* Support Arabic and English spellings.
+* Prioritize Egyptian locations.
+* Show city, governorate, district, and area when available.
+* Allow the customer to select a suggestion.
+* Save the selected location using a reliable location identifier and coordinates—not only plain text.
+* Include loading, no-results, and error states.
+* Debounce requests so the search does not send a new request after every individual keystroke.
+* Allow the user to use their current location as an alternative.
+9. Larger green plus button
+In the customer account, make the central plus button slightly larger and clearly green.
+Requirements:
+* Keep it visually balanced with the other bottom-navigation icons.
+* Give it a large accessible touch area.
+* Preserve correct spacing and safe-area positioning.
+* Use it as the primary action for creating a new request or performing the relevant main action.
+10. Worker portfolio images
+Allow customers to tap any worker portfolio or previous-work image and open it in a full-screen image viewer.
+Include:
+* Pinch-to-zoom.
+* Double-tap zoom.
+* Swipe between portfolio images.
+* Close button.
+* Image counter when multiple images exist.
+* Loading and error states.
+* Correct image proportions without stretching.
+11. Worker profile access from chat
+Inside a customer-worker conversation:
+* The customer can tap the worker’s name or profile picture to open the worker’s complete profile.
+* The worker must not receive a similar link to open private customer information.
+* Never expose the customer’s phone number, precise address, or other restricted personal details through the profile or chat.
+12. Worker navigation changes
+In the worker account:
+* Replace the bottom tab named “My Jobs” / “وظائفي” with “Messages” / “المحادثات”.
+* Move all worker conversations into this new main Messages tab.
+* Remove the Messages subsection from Profile / حسابي.
+* Preserve all existing conversations, unread counts, message history, and deep links after this navigation change.
+Suggested worker bottom navigation:
+* Home
+* Requests
+* Create or main action, if applicable
+* Messages
+* Profile
+Use the final order that works best in both Arabic RTL and English LTR.
+13. Worker Requests section
+The Requests / الطلبات tab should be the main location where workers:
+* Browse available customer requests.
+* Filter requests by trade, area, distance, urgency, date, and other relevant criteria.
+* Open full request details.
+* Enlarge attached request photos.
+* View the number of offers already submitted.
+* Submit an offer.
+Workers must not see:
+* Customer phone numbers.
+* Customer exact location before being selected.
+* Other workers’ offer prices.
+* Other workers’ identities.
+* Other workers’ offer descriptions or details.
+14. Number of offers on each request
+Show workers how many offers have already been submitted to each request.
+Example:
+* “4 offers submitted”
+* “تم إرسال ٤ عروض”
+Requirements:
+* Show only the total number.
+* Do not reveal any competing offer details.
+* Update the count after a valid offer is submitted or withdrawn.
+* Do not create false or randomized offer counts.
+15. Customer map design
+Restore the previous map-marker and service-icon design currently used in the customer map.
+Do not replace it with worker profile pictures.
+Improve clarity by adding a subtle, minimalist animation around available-worker icons, such as:
+* A gentle pulse.
+* A soft expanding ring.
+* A small periodic glow.
+The animation must:
+* Clearly suggest that these are nearby available workers.
+* Remain subtle and professional.
+* Avoid distracting the user.
+* Avoid reducing map performance or battery life.
+* Pause or reduce motion when the device accessibility settings request reduced motion.
+Also:
+* Keep the customer’s location marker visually different.
+* Show a short label such as “Available workers near you”.
+* Tapping a marker should open a worker preview card with name, trade, rating, distance, availability, profile picture, and a View Profile button.
+* Cluster markers when many workers appear in the same area.
+16. Admin dashboard permissions and moderation
+Give authorized admins complete moderation access with strong role-based permissions.
+Admins must be able to:
+* Search and view all customer and worker accounts.
+* View account status and important activity.
+* View customer-worker conversations when required for moderation or dispute resolution.
+* View support conversations.
+* View and remove inappropriate profile pictures.
+* View and remove inappropriate portfolio or previous-work items.
+* Temporarily suspend accounts.
+* Permanently suspend accounts.
+* Restore suspended accounts where permitted.
+* Add an internal moderation reason and notes.
+* View the date, administrator, and reason associated with every moderation action.
+Security requirements:
+* Restrict these controls to authorized admin roles.
+* Create an audit log for every sensitive admin action.
+* Require confirmation before destructive actions.
+* Do not permanently delete content immediately when moderation review or legal retention may be required.
+* Clearly display suspended-account messaging to the affected user.
+* Protect chat access and personal information from unauthorized staff.
+17. Opportunities for new workers
+Create an admin-controlled launch feature that places genuine customer service requests into the normal worker request feed.
+The requests should appear naturally alongside other customer requests
+Requirements:
+* Admin can activate or deactivate the launch-request feature at any time.
+* Admin can create, edit, schedule, pause, cancel, or remove a request.
+* Every request must include a genuine service need, valid service area, realistic scope, real photos where applicable, timing, and confirmed payment responsibility.
+* A subtle “Verified request” badge may be used to increase trust.
+* The purpose is to ensure that early workers see genuine earning opportunities immediately after joining
+18. Full job-acceptance and live-location flow
+Create an in-app process that keeps the customer and worker connected from the offer stage until the job is completed.
+Stage 1: Customer creates a request
+The customer provides:
+* Service type.
+* Description.
+* Photos.
+* General area.
+* Preferred timing.
+* Any other required information.
+Do not initially expose the customer’s exact address or phone number.
+Stage 2: Worker reviews the request
+The worker can:
+* Read the request.
+* Enlarge attached photos.
+* View the general area.
+* View the number of submitted offers.
+* Send an offer with price, message, estimated arrival time, and relevant details.
+Stage 3: Customer reviews offers
+The customer can:
+* Review the worker’s offer.
+* Open the worker’s profile.
+* View ratings, reviews, experience, and portfolio.
+* Start or continue an in-app conversation.
+* Reject or shortlist offers.
+Stage 4: Customer selects the worker
+Add a clear action such as:
+* “Hire this worker”
+* “Accept worker and share location”
+* “اختيار العامل ومشاركة الموقع”
+Before confirmation, explain:
+* The exact location will be shared with the selected worker.
+* Other workers will not receive it.
+* The customer can stop location sharing.
+* Location sharing is used only to reach the service destination.
+Require explicit customer confirmation.
+Stage 5: Live location and navigation
+After the customer confirms:
+* Share the customer’s exact destination with only the selected worker.
+* Allow the worker to open an in-app navigation screen.
+* Display the route, distance, and estimated arrival time.
+* Track the worker’s live location only after the worker starts the trip and grants permission.
+* Show the worker approaching on the customer’s map.
+* Provide trip states such as:
+    * Worker selected
+    * Details confirmed
+    * On the way
+    * Arrived
+    * Work started
+    * Work completed
+    * Cancelled
+Navigation should provide a Google Maps-like experience inside the app where technically possible. External Google Maps or Apple Maps can be offered as a backup option.
+Stage 6: Privacy and safety controls
+* Share exact location only after explicit customer approval.
+* Share it only with the selected worker.
+* Stop live sharing automatically when the job is completed, cancelled, or expired.
+* Allow the customer to stop sharing manually.
+* Do not permanently store continuous location history unless genuinely required.
+* Clearly indicate whenever live location is active.
+* Ask both users for the necessary location permissions.
+* Handle denied permissions gracefully.
+* Include a report or emergency-support option.
+* Log important status changes for dispute resolution.
+* Never expose the customer’s phone number as part of this process.
+Stage 7: Completion
+After work is completed:
+* Worker marks the job as completed.
+* Customer confirms completion.
+* Customer can leave a rating and review.
+* Close live-location sharing.
+* Keep the completed job in both users’ histories.
+* Notify both users of the final status.
+
+19. Make image crop / confirm screen very clear
+When a worker or customer attaches an image, uploads request photos, adds portfolio images, or changes their profile picture, the current crop/confirm screen is confusing. The button that says “CROP” at the top is not clear enough, especially because some workers may not be very familiar with mobile apps.
+Please redesign this image confirmation screen to be very simple and obvious.
+Requirements:
+* Replace the confusing “CROP” text button with a clear primary button.
+* Use simple labels depending on the action:
+    * “Use this photo” / “استخدم هذه الصورة”
+    * “Save profile picture” / “حفظ صورة الملف الشخصي”
+    * “Attach image” / “إرفاق الصورة”
+    * “Confirm image” / “تأكيد الصورة”
+* Add a large green confirmation button at the bottom of the screen, not only a small text button at the top.
+* Keep a clear Cancel / Back option.
+* If cropping is available, make the crop controls simple and optional.
+* After the user confirms, show a short loading state, then return them to the correct screen with the selected image already attached or saved.
+* Use the same clear image-confirmation experience everywhere in the app:
+    * Profile picture upload
+    * Request image attachment
+    * Chat image attachment
+    * Worker portfolio / previous-work images
+    * Admin image upload or moderation screens
+* Make the experience easy for non-technical users, with clear Arabic and English labels.
+
+20. Testing and completion requirements
+Test all changes using both customer and worker accounts in Arabic and English.
+Verify:
+* Android and iOS behavior.
+* RTL and LTR layouts.
+* Real-time message delivery.
+* Notification badges.
+* Read receipts.
+* Voice-note recording and playback.
+* Image enlargement.
+* Keyboard behavior throughout the app.
+* Swipe navigation.
+* Safe-area spacing.
+* Admin permissions.
+* Suspended-account behavior.
+* Request and offer flows.
+* Location permission denial.
+* Location sharing and automatic stopping.
+* Slow internet and temporary offline conditions.
+
+Do not mark any item as complete based only on visual placeholders. Each feature must be connected to the real backend, database, permissions, notification system, and live user state.
