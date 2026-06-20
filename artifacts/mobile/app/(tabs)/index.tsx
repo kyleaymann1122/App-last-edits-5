@@ -5,6 +5,7 @@ import React, { useMemo, useState } from "react";
 import {
   ActivityIndicator,
   FlatList,
+  KeyboardAvoidingView,
   Modal,
   Platform,
   Pressable,
@@ -188,7 +189,7 @@ export default function HomeScreen() {
 
         {/* Send Offer Modal */}
         <Modal visible={!!sendingOffer} transparent animationType="slide" onRequestClose={() => setSendingOffer(null)}>
-          <View style={styles.offerModalOverlay}>
+          <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={styles.offerModalOverlay}>
             <View style={[styles.offerModal, { backgroundColor: colors.card }]}>
               <View style={styles.offerModalHandle} />
               <Text style={[styles.offerModalTitle, { color: colors.foreground }]}>إرسال عرض</Text>
@@ -238,7 +239,7 @@ export default function HomeScreen() {
                 </Pressable>
               </View>
             </View>
-          </View>
+          </KeyboardAvoidingView>
         </Modal>
       </View>
       </TabSwipeContainer>

@@ -1,4 +1,4 @@
-import { Feather } from '@expo/vector-icons';
+import { AntDesign, Feather } from '@expo/vector-icons';
 import { Audio } from 'expo-av';
 import * as Haptics from 'expo-haptics';
 import { Image } from 'expo-image';
@@ -129,7 +129,7 @@ export default function ChatScreen() {
     user, conversations, getMessages, sendMessage, sendAudioMessage,
     markConversationRead, users, workers, getDraft, setDraft, getWorkerAvatarUri,
     acceptOffer, offers, requests, hireWorker, updateJobStage, shareCustomerLocation,
-    stopLocationSharing, sendLocationMessage, completeRequest,
+    stopLocationSharing, sendLocationMessage, completeRequest, addReview, reviews,
   } = useApp();
   const { isRTL } = useLanguage();
 
@@ -143,6 +143,10 @@ export default function ChatScreen() {
   const [showHireModal, setShowHireModal] = useState(false);
   const [updatingStage, setUpdatingStage] = useState(false);
   const [locationDenied, setLocationDenied] = useState(false);
+  const [showRatingModal, setShowRatingModal] = useState(false);
+  const [ratingStars, setRatingStars] = useState(0);
+  const [ratingComment, setRatingComment] = useState('');
+  const [submittingRating, setSubmittingRating] = useState(false);
 
   const listRef = useRef<FlatList>(null);
   const inputRef = useRef<TextInput>(null);
@@ -373,6 +377,12 @@ export default function ChatScreen() {
                       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
                       if (id && user) await sendMessage(id, user.id, user.name, '✅ تم التأكيد — شكراً على خدمتك!');
                       setUpdatingStage(false);
+                      const alreadyRated = req.hiredWorkerId ? reviews.some(r => r.workerId === req.hiredWorkerId && r.customerId === user?.id) : false;
+                      if (!alreadyRated) {
+                        setRatingStars(0);
+                        setRatingComment('');
+                        setShowRatingModal(true);
+                      }
                     }}
                     style={[styles.stageBtn, { backgroundColor: '#22C55E', opacity: updatingStage ? 0.6 : 1 }]}
                   >
@@ -682,6 +692,91 @@ export default function ChatScreen() {
           </View>
         </View>
       </Modal>
+
+      {/* Post-completion Rating Modal */}
+      <Modal visible={showRatingModal} transparent animationType="fade" onRequestClose={() => setShowRatingModal(false)}>
+        <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={styles.hireModalOverlay}>
+          <View style={[styles.ratingModalCard, { backgroundColor: colors.card }]}>
+            <View style={[styles.ratingModalIcon, { backgroundColor: '#FEF9EC' }]}>
+              <AntDesign name="star" size={32} color="#F59E0B" />
+            </View>
+            <Text style={[styles.ratingModalTitle, { color: colors.foreground }]}>كيف كانت تجربتك؟</Text>
+            <Text style={[styles.ratingModalSub, { color: colors.mutedForeground }]}>
+              قيّم الحرفي بعد اكتمال العمل
+            </Text>
+
+            {/* Stars row */}
+            <View style={styles.ratingStarsRow}>
+              {[1, 2, 3, 4, 5].map(s => (
+                <Pressable
+                  key={s}
+                  onPress={() => {
+                    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+                    setRatingStars(s);
+                  }}
+                  style={{ padding: 4 }}
+                >
+                  <AntDesign
+                    name={s <= ratingStars ? 'star' : 'staro'}
+                    size={38}
+                    color={s <= ratingStars ? '#F59E0B' : '#D1D5DB'}
+                  />
+                </Pressable>
+              ))}
+            </View>
+
+            {/* Optional feedback */}
+            <TextInput
+              value={ratingComment}
+              onChangeText={setRatingComment}
+              placeholder="اكتب تعليقاً (اختياري)"
+              placeholderTextColor={colors.mutedForeground}
+              multiline
+              numberOfLines={3}
+              textAlign="right"
+              textAlignVertical="top"
+              style={[styles.ratingInput, { backgroundColor: colors.background, borderColor: colors.border, color: colors.foreground }]}
+            />
+
+            {/* Actions */}
+            <View style={styles.ratingActions}>
+              <Pressable
+                onPress={() => setShowRatingModal(false)}
+                style={[styles.ratingLaterBtn, { borderColor: colors.border }]}
+              >
+                <Text style={[styles.ratingLaterText, { color: colors.mutedForeground }]}>لاحقاً</Text>
+              </Pressable>
+              <Pressable
+                disabled={!ratingStars || submittingRating}
+                onPress={async () => {
+                  if (!ratingStars || !user) return;
+                  const req2 = requests.find(r => conv?.requestId && r.id === conv.requestId);
+                  const workerId = req2?.hiredWorkerId;
+                  const workerObj = workers.find(w => w.id === workerId);
+                  if (!workerId || !workerObj) { setShowRatingModal(false); return; }
+                  setSubmittingRating(true);
+                  await addReview({
+                    workerId,
+                    customerId: user.id,
+                    customerName: user.name,
+                    rating: ratingStars,
+                    comment: ratingComment.trim() || '',
+                    createdAt: new Date().toISOString().split('T')[0],
+                  });
+                  Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+                  setSubmittingRating(false);
+                  setShowRatingModal(false);
+                }}
+                style={[styles.ratingSubmitBtn, { backgroundColor: ratingStars ? colors.primary : colors.muted }]}
+              >
+                <Text style={styles.ratingSubmitText}>
+                  {submittingRating ? '...' : 'إرسال التقييم'}
+                </Text>
+              </Pressable>
+            </View>
+          </View>
+        </KeyboardAvoidingView>
+      </Modal>
     </KeyboardAvoidingView>
   );
 }
@@ -763,4 +858,26 @@ const styles = StyleSheet.create({
     borderRadius: 12, paddingVertical: 12,
   },
   hireModalConfirmText: { color: '#fff', fontSize: 14, fontFamily: 'Cairo_700Bold' },
+  ratingModalCard: {
+    borderRadius: 24, padding: 28, gap: 16, alignItems: 'center',
+    shadowColor: '#000', shadowOffset: { width: 0, height: 6 }, shadowOpacity: 0.15, shadowRadius: 16, elevation: 12,
+    width: '100%',
+  },
+  ratingModalIcon: { width: 72, height: 72, borderRadius: 36, alignItems: 'center', justifyContent: 'center' },
+  ratingModalTitle: { fontSize: 20, fontFamily: 'Cairo_700Bold', textAlign: 'center' },
+  ratingModalSub: { fontSize: 13, fontFamily: 'Cairo_400Regular', textAlign: 'center', lineHeight: 20, marginTop: -8 },
+  ratingStarsRow: { flexDirection: 'row-reverse', gap: 6, alignItems: 'center', justifyContent: 'center', paddingVertical: 4 },
+  ratingInput: {
+    width: '100%', borderWidth: 1.5, borderRadius: 12, paddingHorizontal: 14, paddingVertical: 10,
+    fontSize: 14, fontFamily: 'Cairo_400Regular', minHeight: 80, textAlign: 'right',
+  },
+  ratingActions: { flexDirection: 'row-reverse', gap: 10, width: '100%', marginTop: 4 },
+  ratingLaterBtn: {
+    flex: 1, borderWidth: 1, borderRadius: 12, alignItems: 'center', justifyContent: 'center', paddingVertical: 12,
+  },
+  ratingLaterText: { fontSize: 14, fontFamily: 'Cairo_600SemiBold' },
+  ratingSubmitBtn: {
+    flex: 2, borderRadius: 12, alignItems: 'center', justifyContent: 'center', paddingVertical: 13,
+  },
+  ratingSubmitText: { color: '#fff', fontSize: 15, fontFamily: 'Cairo_700Bold' },
 });

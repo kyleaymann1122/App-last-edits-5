@@ -1,11 +1,11 @@
-import { Feather } from '@expo/vector-icons';
+import { AntDesign, Feather } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import { Image } from 'expo-image';
 import * as ImagePicker from 'expo-image-picker';
 import { router, useLocalSearchParams } from 'expo-router';
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import {
-  Modal, Platform, Pressable,
+  KeyboardAvoidingView, Modal, Platform, Pressable,
   ScrollView, StyleSheet, Text, TextInput, View,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -30,6 +30,7 @@ export default function WorkerDetailScreen() {
     getOrCreateConversation, updateWorkerProfile, getWorkerAvatarUri,
   } = useApp();
   const { t, isRTL } = useLanguage();
+  const scrollRef = useRef<ScrollView>(null);
 
   const worker = workers.find(w => w.id === id);
   const workerReviews = reviews.filter(r => r.workerId === id);
@@ -115,14 +116,14 @@ export default function WorkerDetailScreen() {
   }
 
   async function submitReview() {
-    if (!myRating || !myComment.trim() || !user || !worker) return;
+    if (!myRating || !user || !worker) return;
     setSubmittingReview(true);
     await addReview({
       workerId: worker.id,
       customerId: user.id,
       customerName: user.name,
       rating: myRating,
-      comment: myComment.trim(),
+      comment: myComment.trim() || '',
       createdAt: new Date().toISOString().split('T')[0],
     });
     setMyRating(0);
@@ -206,8 +207,10 @@ export default function WorkerDetailScreen() {
       </View>
 
       <ScrollView
+        ref={scrollRef}
         contentContainerStyle={[styles.body, { paddingBottom: 100 + bottomPad }]}
         showsVerticalScrollIndicator={false}
+        keyboardShouldPersistTaps="handled"
       >
         {/* ID Verified Banner */}
         {worker.idVerified && (
@@ -385,23 +388,24 @@ export default function WorkerDetailScreen() {
                 <View style={styles.starsRow}>
                   {[1, 2, 3, 4, 5].map(s => (
                     <Pressable key={s} onPress={() => { Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light); setMyRating(s); }}>
-                      <Feather name="star" size={28} color={s <= myRating ? '#F59E0B' : colors.border} />
+                      <AntDesign name={s <= myRating ? 'star' : 'staro'} size={30} color={s <= myRating ? '#F59E0B' : '#D1D5DB'} />
                     </Pressable>
                   ))}
                 </View>
                 <TextInput
                   value={myComment}
                   onChangeText={setMyComment}
-                  placeholder="شاركنا تجربتك مع هذا الحرفي..."
+                  placeholder="شاركنا تجربتك مع هذا الحرفي... (اختياري)"
                   placeholderTextColor={colors.mutedForeground}
                   multiline numberOfLines={3}
                   textAlign="right"
                   style={[styles.reviewInput, { backgroundColor: colors.background, borderColor: colors.border, color: colors.foreground }]}
+                  onFocus={() => setTimeout(() => scrollRef.current?.scrollToEnd({ animated: true }), 150)}
                 />
                 <Pressable
                   onPress={submitReview}
-                  disabled={!myRating || !myComment.trim() || submittingReview}
-                  style={[styles.reviewBtn, { backgroundColor: myRating && myComment.trim() ? colors.primary : colors.muted }]}
+                  disabled={!myRating || submittingReview}
+                  style={[styles.reviewBtn, { backgroundColor: myRating ? colors.primary : colors.muted }]}
                 >
                   <Text style={styles.reviewBtnText}>إرسال التقييم</Text>
                 </Pressable>
@@ -451,7 +455,7 @@ export default function WorkerDetailScreen() {
 
       {/* Add Portfolio Modal */}
       <Modal visible={addPortfolioModal} transparent animationType="slide" onRequestClose={() => setAddPortfolioModal(false)}>
-        <View style={styles.modalOverlay}>
+        <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={styles.modalOverlay}>
           <View style={[styles.portfolioModalCard, { backgroundColor: colors.card }]}>
             <View style={styles.modalHandle} />
             <Text style={[styles.modalTitle, { color: colors.foreground }]}>إضافة عمل جديد</Text>
@@ -518,7 +522,7 @@ export default function WorkerDetailScreen() {
               </Pressable>
             </View>
           </View>
-        </View>
+        </KeyboardAvoidingView>
       </Modal>
 
       {/* Edit Profile Modal */}

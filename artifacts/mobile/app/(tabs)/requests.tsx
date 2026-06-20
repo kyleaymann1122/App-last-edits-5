@@ -3,7 +3,7 @@ import * as Haptics from 'expo-haptics';
 import { router } from 'expo-router';
 import React, { useState } from 'react';
 import {
-  ActivityIndicator, FlatList, Modal, Platform, Pressable,
+  ActivityIndicator, FlatList, KeyboardAvoidingView, Modal, Platform, Pressable,
   RefreshControl, ScrollView, StyleSheet, Text, TextInput, View,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -226,7 +226,7 @@ export default function RequestsScreen() {
         />
 
         <Modal visible={!!sendingOffer} transparent animationType="slide" onRequestClose={() => setSendingOffer(null)}>
-          <View style={styles.modalOverlay}>
+          <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={styles.modalOverlay}>
             <View style={[styles.offerModal, { backgroundColor: colors.card }]}>
               <View style={styles.modalHandle} />
               <Text style={[styles.modalTitle, { color: colors.foreground }]}>أرسل عرضك</Text>
@@ -282,7 +282,7 @@ export default function RequestsScreen() {
                 </Pressable>
               </View>
             </View>
-          </View>
+          </KeyboardAvoidingView>
         </Modal>
       </View>
     );

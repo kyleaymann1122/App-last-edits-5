@@ -1,4 +1,4 @@
-import { Feather } from '@expo/vector-icons';
+import { AntDesign } from '@expo/vector-icons';
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
 
@@ -12,15 +12,13 @@ export function RatingStars({ rating, size = 14, max = 5 }: RatingStarsProps) {
   return (
     <View style={styles.row}>
       {Array.from({ length: max }).map((_, i) => {
-        const filled = i < Math.floor(rating);
-        const half = !filled && i < rating;
+        const filled = i < Math.round(rating);
         return (
-          <Feather
+          <AntDesign
             key={i}
-            name={filled ? 'star' : half ? 'star' : 'star'}
+            name={filled ? 'star' : 'staro'}
             size={size}
-            color={filled || half ? '#F59E0B' : '#D1D5DB'}
-            style={{ opacity: half ? 0.6 : 1 }}
+            color={filled ? '#F59E0B' : '#D1D5DB'}
           />
         );
       })}
