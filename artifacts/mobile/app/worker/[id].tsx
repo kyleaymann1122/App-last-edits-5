@@ -388,7 +388,7 @@ export default function WorkerDetailScreen() {
                 <View style={styles.starsRow}>
                   {[1, 2, 3, 4, 5].map(s => (
                     <Pressable key={s} onPress={() => { Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light); setMyRating(s); }}>
-                      <AntDesign name={s <= myRating ? 'star' : 'staro'} size={30} color={s <= myRating ? '#F59E0B' : '#D1D5DB'} />
+                      <AntDesign name="star" size={30} color={s <= myRating ? '#F59E0B' : '#E5E7EB'} />
                     </Pressable>
                   ))}
                 </View>

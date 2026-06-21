@@ -717,9 +717,9 @@ export default function ChatScreen() {
                   style={{ padding: 4 }}
                 >
                   <AntDesign
-                    name={s <= ratingStars ? 'star' : 'staro'}
+                    name="star"
                     size={38}
-                    color={s <= ratingStars ? '#F59E0B' : '#D1D5DB'}
+                    color={s <= ratingStars ? '#F59E0B' : '#E5E7EB'}
                   />
                 </Pressable>
               ))}

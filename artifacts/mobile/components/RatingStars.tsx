@@ -16,9 +16,9 @@ export function RatingStars({ rating, size = 14, max = 5 }: RatingStarsProps) {
         return (
           <AntDesign
             key={i}
-            name={filled ? 'star' : 'staro'}
+            name="star"
             size={size}
-            color={filled ? '#F59E0B' : '#D1D5DB'}
+            color={filled ? '#F59E0B' : '#E5E7EB'}
           />
         );
       })}
