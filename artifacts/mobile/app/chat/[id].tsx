@@ -7,7 +7,7 @@ import * as Location from 'expo-location';
 import { router, useLocalSearchParams } from 'expo-router';
 import React, { useEffect, useRef, useState } from 'react';
 import {
-  FlatList, Modal, Platform,
+  Animated, FlatList, Modal, Platform,
   Pressable, StyleSheet, Text, TextInput, View,
 } from 'react-native';
 import { KeyboardAvoidingView } from 'react-native-keyboard-controller';
@@ -119,6 +119,62 @@ const audioBubbleStyles = StyleSheet.create({
   track: { height: 3, borderRadius: 2, overflow: 'hidden' },
   fill: { height: '100%', borderRadius: 2 },
   time: { fontSize: 10, fontFamily: 'Cairo_400Regular', textAlign: 'right' },
+});
+
+function CelebrationView({ onDone, colors }: { onDone: () => void; colors: ReturnType<typeof import('@/hooks/useColors').useColors> }) {
+  const starScales = useRef(Array.from({ length: 5 }, () => new Animated.Value(0))).current;
+  const iconScale = useRef(new Animated.Value(0)).current;
+  const textOpacity = useRef(new Animated.Value(0)).current;
+  const containerOpacity = useRef(new Animated.Value(1)).current;
+
+  useEffect(() => {
+    Animated.sequence([
+      Animated.spring(iconScale, { toValue: 1, tension: 220, friction: 7, useNativeDriver: false }),
+      Animated.parallel(
+        starScales.map((scale, i) =>
+          Animated.sequence([
+            Animated.delay(i * 85),
+            Animated.spring(scale, { toValue: 1, tension: 200, friction: 6, useNativeDriver: false }),
+          ])
+        )
+      ),
+      Animated.timing(textOpacity, { toValue: 1, duration: 350, useNativeDriver: false }),
+      Animated.delay(1100),
+      Animated.timing(containerOpacity, { toValue: 0, duration: 500, useNativeDriver: false }),
+    ]).start(() => onDone());
+  }, []);
+
+  return (
+    <Animated.View style={{ opacity: containerOpacity, alignItems: 'center', paddingVertical: 12, gap: 20 }}>
+      <Animated.View style={{ transform: [{ scale: iconScale }] }}>
+        <View style={[celebStyles.iconCircle, { backgroundColor: '#FEF9EC' }]}>
+          <AntDesign name="star" size={40} color="#F59E0B" />
+        </View>
+      </Animated.View>
+
+      <View style={celebStyles.starsRow}>
+        {starScales.map((scale, i) => (
+          <Animated.View key={i} style={{ transform: [{ scale }] }}>
+            <AntDesign name="star" size={34} color="#F59E0B" />
+          </Animated.View>
+        ))}
+      </View>
+
+      <Animated.View style={{ opacity: textOpacity, alignItems: 'center', gap: 6 }}>
+        <Text style={[celebStyles.title, { color: colors.foreground }]}>شكراً على تقييمك الرائع!</Text>
+        <Text style={[celebStyles.sub, { color: colors.mutedForeground }]}>
+          مساهمتك تساعد الحرفيين الجيدين على النجاح
+        </Text>
+      </Animated.View>
+    </Animated.View>
+  );
+}
+
+const celebStyles = StyleSheet.create({
+  iconCircle: { width: 80, height: 80, borderRadius: 40, alignItems: 'center', justifyContent: 'center' },
+  starsRow: { flexDirection: 'row-reverse', gap: 8, alignItems: 'center' },
+  title: { fontSize: 20, fontFamily: 'Cairo_700Bold', textAlign: 'center' },
+  sub: { fontSize: 13, fontFamily: 'Cairo_400Regular', textAlign: 'center', lineHeight: 21, paddingHorizontal: 8 },
 });
 
 export default function ChatScreen() {
